@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header text-white text-center py-4">
+                <i class="fas fa-sign-in-alt fa-2x mb-2 d-block"></i>
+                <h4 class="mb-0">Connexion</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">{{ field.label }}</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-primary text-white">
+                                    {% if forloop.first %}
+                                        <i class="fas fa-envelope"></i>
+                                    {% else %}
+                                        <i class="fas fa-lock"></i>
+                                    {% endif %}
+                                </span>
+                                <input type="{{ field.field.widget.input_type }}"
+                                       name="{{ field.html_name }}"
+                                       class="form-control"
+                                       placeholder="{{ field.label }}">
+                            </div>
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary w-100 mt-2">
+                        <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                    </button>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <small>Pas de compte ?
+                    <a href="{% url 'accounts:inscription' %}" class="text-primary fw-semibold">S'inscrire</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

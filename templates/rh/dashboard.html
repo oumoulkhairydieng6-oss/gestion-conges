@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-tachometer-alt me-2 text-primary"></i>Tableau de bord</h2>
+        <hr>
+    </div>
+</div>
+
+{% if fiche %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="stat-card blue">
+            <div class="d-flex align-items-center mb-2">
+                <i class="fas fa-user-tie fa-2x me-3"></i>
+                <div>
+                    <h5 class="mb-0">{{ user.prenom }} {{ user.nom }}</h5>
+                    <small>{{ fiche.poste }}</small>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3)">
+            <p class="mb-0"><i class="fas fa-building me-2"></i>{{ fiche.service }}</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card green">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-calendar-check fa-3x me-3"></i>
+                <div>
+                    <h2 class="mb-0">{{ fiche.solde_conges }}</h2>
+                    <p class="mb-0">Jours de congé restants</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card orange">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-clock fa-3x me-3"></i>
+                <div>
+                    <h2 class="mb-0">{{ conges|length }}</h2>
+                    <p class="mb-0">Demandes récentes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="card">
+    <div class="card-header text-white">
+        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Mes dernières demandes</h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-calendar me-1"></i>Début</th>
+                    <th><i class="fas fa-calendar me-1"></i>Fin</th>
+                    <th><i class="fas fa-sun me-1"></i>Jours</th>
+                    <th><i class="fas fa-info-circle me-1"></i>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for conge in conges %}
+                <tr>
+                    <td>{{ conge.date_debut }}</td>
+                    <td>{{ conge.date_fin }}</td>
+                    <td>{{ conge.nb_jours }}</td>
+                    <td>
+                        {% if conge.statut == 'approuve' %}
+                            <span class="badge bg-success"><i class="fas fa-check me-1"></i>Approuvé</span>
+                        {% elif conge.statut == 'rejete' %}
+                            <span class="badge bg-danger"><i class="fas fa-times me-1"></i>Rejeté</span>
+                        {% else %}
+                            <span class="badge bg-warning"><i class="fas fa-clock me-1"></i>En attente</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">
+                        <i class="fas fa-inbox fa-2x mb-2 d-block"></i>
+                        Aucune demande pour le moment
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'rh:demande_conge' %}" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Nouvelle demande
+        </a>
+        <a href="{% url 'rh:liste_conges' %}" class="btn btn-outline-primary ms-2">
+            <i class="fas fa-list me-2"></i>Voir tout
+        </a>
+    </div>
+</div>
+
+{% endblock %}

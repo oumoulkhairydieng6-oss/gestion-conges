@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-users me-2 text-primary"></i>Équipe par service</h2>
+        <hr>
+    </div>
+</div>
+
+{% for service in services %}
+<div class="card mb-4">
+    <div class="card-header text-white">
+        <h5 class="mb-0"><i class="fas fa-building me-2"></i>{{ service.nom }}</h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user me-1"></i>Nom</th>
+                    <th><i class="fas fa-briefcase me-1"></i>Poste</th>
+                    <th><i class="fas fa-calendar me-1"></i>Date d'embauche</th>
+                    <th><i class="fas fa-sun me-1"></i>Solde congés</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fiche in service.ficheemploye_set.all %}
+                <tr>
+                    <td>
+                        <i class="fas fa-user-circle text-primary me-1"></i>
+                        {{ fiche.user.prenom }} {{ fiche.user.nom }}
+                    </td>
+                    <td>{{ fiche.poste }}</td>
+                    <td>{{ fiche.date_embauche }}</td>
+                    <td><span class="badge bg-primary">{{ fiche.solde_conges }} jours</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">
+                        <i class="fas fa-user-slash fa-2x mb-2 d-block"></i>
+                        Aucun employé dans ce service
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% empty %}
+<div class="card">
+    <div class="card-body text-center py-5 text-muted">
+        <i class="fas fa-building fa-3x mb-3 d-block"></i>
+        Aucun service trouvé
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
